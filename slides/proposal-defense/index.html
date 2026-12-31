@@ -2,6 +2,47 @@
 <html>
 <head>
 <meta http-equiv="X-UA-Compatible" content="IE=9" charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>开题答辩 - 基于大模型的幼儿英语听力智能评估与训练系统设计与实现</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+<style>
+  .reveal-viewport { background: #fff; }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section {
+    width: 1280px;
+    height: 720px;
+  }
+  .reveal .slide {
+    width: 1280px;
+    height: 720px;
+  }
+  .reveal .slides-canvas {
+    width: 1280px;
+    height: 720px;
+  }
+  .reveal-fallback {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(16, 24, 32, 0.72);
+    color: #fff;
+  }
+  .reveal-fallback[hidden] { display: none; }
+  .reveal-fallback button {
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    color: #1b3b6f;
+    cursor: pointer;
+  }
+</style>
 </head>
 <body>
 <div class="slide" name="slide" id="slideslideIface1" ><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="17.777779in" height="10in" class="slides-canvas" pointer-events="none" viewBox="0 0 1280 720">
@@ -1052,5 +1093,71 @@
     <path fill="#B8873B" d="M600 332L680 332 680 335 600 335z" />
     <g transform="matrix(1, 0, 0, 1, 479, 402)"><text font-family="Noto Sans SC" font-style="normal" font-weight="normal" font-stretch="normal" font-size="15pt" fill="#5A6474" x="0" y="23.226519"><tspan x="0" y="23.226519" textLength="280">感谢各位评审专家的聆听与指导</tspan></text></g>
   </g>
-</svg></div></body>
+</svg></div>
+<div class="reveal-fallback" hidden>
+  <button type="button" id="fallback-prev" aria-label="上一页">上一页</button>
+  <span id="fallback-counter"></span>
+  <button type="button" id="fallback-next" aria-label="下一页">下一页</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  (function () {
+    var slides = Array.from(document.querySelectorAll(".slide"));
+    var revealRoot = document.createElement("div");
+    revealRoot.className = "reveal";
+    var revealSlides = document.createElement("div");
+    revealSlides.className = "slides";
+
+    slides.forEach(function (slide) {
+      var section = document.createElement("section");
+      section.appendChild(slide);
+      revealSlides.appendChild(section);
+    });
+
+    revealRoot.appendChild(revealSlides);
+    document.body.insertBefore(revealRoot, document.body.firstChild);
+
+    slides.forEach(function (slide) { slide.removeAttribute("name"); });
+
+    if (typeof Reveal !== "undefined") {
+      Reveal.initialize({
+        controls: true,
+        controlsTutorial: true,
+        progress: true,
+        slideNumber: "c/t",
+        hash: true,
+        keyboard: true,
+        overview: true,
+        touch: true,
+        width: 1280,
+        height: 720,
+        margin: 0,
+        transition: "slide"
+      });
+    } else {
+      document.querySelector(".reveal-fallback").hidden = false;
+      var current = 0;
+      var counter = document.getElementById("fallback-counter");
+
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+          slide.style.display = i === current ? "block" : "none";
+        });
+        counter.textContent = (current + 1) + " / " + slides.length;
+      }
+
+      document.getElementById("fallback-prev").onclick = function () { show(current - 1); };
+      document.getElementById("fallback-next").onclick = function () { show(current + 1); };
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft" || event.key === "PageUp") show(current - 1);
+        if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") show(current + 1);
+        if (event.key === "Home") show(0);
+        if (event.key === "End") show(slides.length - 1);
+      });
+      show(0);
+    }
+  })();
+</script>
+</body>
 </html>
